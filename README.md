@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Automobile.tn Scraper API by Piloterr – scrape Automobile.tn data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=automobiletn-scraper"><img src="images/banner.png" alt="Automobile.tn Scraper API by Piloterr – scrape Automobile.tn data as JSON" width="100%"></a>
 </p>
 
 # Automobile.tn Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=automobiletn-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Automobile.tn Scraper API** lets you extract public data from Automobile.tn as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Automobile.tn Ad API** — Read one used-car ad on Automobile.tn.
-- **Automobile.tn Search API** — List used cars on Automobile.tn.
+- **Automobile.tn Ad API** — Get the price, year, mileage, gearbox, fuel, seller and photos of one used-car ad on Automobile.tn, Tunisia, from its URL.
+- **Automobile.tn Search API** — Search used cars on Automobile.tn by keyword or listing URL, with price in dinars, year, mileage, gearbox, fuel, location and seller.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Automobile.tn Ad API](#automobiletn-ad-api) | `/v2/automobiletn/ad` | 100 | Read one used-car ad on Automobile.tn. Pass the ad URL for price, specs, seller, and phones. |
-| [Automobile.tn Search API](#automobiletn-search-api) | `/v2/automobiletn/search` | 100 | List used cars on Automobile.tn. Pass a keyword or a search URL for price, place, year, and mileage. |
+| [Automobile.tn Ad API](#automobiletn-ad-api) | `/v2/automobiletn/ad` | 100 | Get the price, year, mileage, gearbox, fuel, seller and photos of one used-car ad on Automobile.tn, Tunisia, from its URL. |
+| [Automobile.tn Search API](#automobiletn-search-api) | `/v2/automobiletn/search` | 100 | Search used cars on Automobile.tn by keyword or listing URL, with price in dinars, year, mileage, gearbox, fuel, location and seller. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=automobiletn-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Automobile.tn Ad API
 
-Read one used-car ad on Automobile.tn. Pass the ad URL for price, specs, seller, and phones.
+Get the price, year, mileage, gearbox, fuel, seller and photos of one used-car ad on Automobile.tn, Tunisia, from its URL.
 
 `GET | POST https://api.piloterr.com/v2/automobiletn/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one used-car ad on Automobile.tn. Pass the ad URL for price, specs, seller,
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Automobile.tn used-car URL. |
+| `query` | string | ✅ | URL or path of a used-car ad on automobile.tn. A keyword or a listing page returns 400. |
 
 ### Python example
 
@@ -93,7 +93,6 @@ type AutomobileTnAd = {
   model?: string;
   price?: number;
   images?: string[];
-  phones?: string[];
   gearbox?: string;
   currency?: string;
   location?: string;
@@ -107,6 +106,7 @@ type AutomobileTnAd = {
   transmission?: string;
   price_display?: string;
   registered_on?: string;
+  mileage_display?: string;
   [key: string]: unknown;
 };
 
@@ -155,10 +155,6 @@ Example response from the API reference, abridged — real values depend on the 
   "images": [
     "https://catalogue.automobile.tn/max/2026/12/133565_max.jpeg?t=1797528333"
   ],
-  "phones": [
-    "29 551 553",
-    "98 337 475"
-  ],
   "gearbox": "Automatique",
   "currency": "TND",
   "location": "Tunis",
@@ -171,7 +167,8 @@ Example response from the API reference, abridged — real values depend on the 
   "fiscal_power": "9 cv",
   "transmission": "Propulsion",
   "price_display": "150 000 DT",
-  "registered_on": "2023-09-30"
+  "registered_on": "2023-09-30",
+  "mileage_display": "50 000 km"
 }
 ```
 
@@ -179,35 +176,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `fuel` | string |  |
-| `name` | string |  |
-| `year` | integer |  |
-| `brand` | string |  |
-| `color` | string |  |
-| `image` | string |  |
-| `model` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `phones` | string[] |  |
-| `gearbox` | string |  |
-| `currency` | string |  |
-| `location` | string |  |
-| `body_type` | string |  |
-| `condition` | string |  |
-| `mileage_km` | integer |  |
-| `description` | null |  |
-| `price_label` | string |  |
-| `seller_name` | string |  |
-| `fiscal_power` | string |  |
-| `transmission` | string |  |
-| `price_display` | string |  |
-| `registered_on` | string |  |
+| `id` | string | Ad number from the URL. |
+| `url` | string | Address of the ad. |
+| `fuel` | string | Fuel. |
+| `name` | string | Title of the ad. |
+| `year` | integer | Model year. |
+| `brand` | string | Make. |
+| `color` | string | Colour. |
+| `image` | string | Main photo URL. |
+| `model` | string | Model. |
+| `price` | integer | Asking price in Tunisian dinars. |
+| `images` | string[] | Photo URLs. |
+| `gearbox` | string | Gearbox. |
+| `currency` | string | TND when a price is given. |
+| `location` | string | Place shown in the page title. |
+| `body_type` | string | Body type. |
+| `condition` | string | used, or null. |
+| `mileage_km` | integer | Mileage in kilometres. |
+| `description` | null | Ad text without the phone numbers. |
+| `price_label` | string | Price rating shown by the site. |
+| `seller_name` | string | Seller name, when shown. |
+| `fiscal_power` | string | Fiscal power. |
+| `transmission` | string | Driven wheels. |
+| `price_display` | string | Price with DT. |
+| `registered_on` | string | First registration date. |
+| `mileage_display` | string | Mileage with unit. |
 
 ## Automobile.tn Search API
 
-List used cars on Automobile.tn. Pass a keyword or a search URL for price, place, year, and mileage.
+Search used cars on Automobile.tn by keyword or listing URL, with price in dinars, year, mileage, gearbox, fuel, location and seller.
 
 `GET | POST https://api.piloterr.com/v2/automobiletn/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -215,7 +212,7 @@ List used cars on Automobile.tn. Pass a keyword or a search URL for price, place
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or an Automobile.tn search URL. |
+| `query` | string | ✅ | Keyword, or the URL of an Automobile.tn used-car listing page. An ad URL is rejected. |
 
 ### Python example
 
@@ -337,7 +334,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads of the page: id, name, url, price, price_display, currency, location, year, mileage_km, mileage_display, gearbox, fuel, transmission, fiscal_power, image, s |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].fuel` | string |  |
@@ -355,7 +352,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].transmission` | string |  |
 | `results[].price_display` | string |  |
 | `results[].mileage_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (ads returned), total_results, total_pages and next (URL of the following page or null). |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -389,7 +386,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Automobile.tn plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Automobile.tn plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=automobiletn-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -405,7 +402,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/automobiletn/ad` **100**, `/v2/automobiletn/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/automobiletn/ad` **100**, `/v2/automobiletn/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=automobiletn-scraper) for plans.
 
 ### What data does the Automobile.tn API return?
 
@@ -433,31 +430,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
-- [AutoTrader.ca Scraper API](https://github.com/piloterr/autotraderca-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=automobiletn-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=automobiletn-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=automobiletn-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=automobiletn-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Automobile.tn is a trademark of its respective owner. This repository is not affiliated with or endorsed by Automobile.tn. Examples are released under the MIT license.</sub>
